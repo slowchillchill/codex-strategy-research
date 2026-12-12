@@ -83,7 +83,7 @@ config_file = "codex-strategy-research/agents/research-reviewer.toml"
 
 注册只使角色可用，不启动研究。主会话负责研究问题、授权和 GitHub 状态维护，子角色只接收本轮任务并返回研究内容，具体职责由 `research/research-workflow.md` 维护。
 
-角色示例不设置 `model`、`model_reasoning_effort`、`sandbox_mode` 或 `approval_policy`，默认继承父会话配置。安装后可以在各角色本机 TOML 的顶层单独设置原生 `model` 和 `model_reasoning_effort`，使用当前环境实际支持的值。保留主会话和角色原有权限；父会话实时限制仍然适用。设计者、审查者的只读是职责约束，不等同于操作系统级或凭据级隔离。
+角色示例不指定模型与推理等级。安装后可以在各角色本机 TOML 的顶层单独设置 `model` 和 `model_reasoning_effort`，使用当前环境实际支持的值。[子代理继承父会话当前的沙箱和审批设置](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls)，角色文件中的 `sandbox_mode` 和 `approval_policy` 不能覆盖这些设置。设计者、审查者的只读是职责约束，不提供独立的操作系统或凭据隔离。
 
 ## 普通启动与验证
 
